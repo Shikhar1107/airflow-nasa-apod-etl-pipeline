@@ -161,6 +161,67 @@ In the Airflow UI:
 
 ---
 
+## Deployment with Astronomer Cloud
+
+This project can also be deployed to Astronomer Cloud using the Astro CLI.
+
+### 1. Log in to Astronomer
+
+```bash
+astro login
+```
+
+This opens a browser window where you can authenticate with your Astronomer account.
+
+### 2. Deploy the Project
+
+From the project root directory, run:
+
+```bash
+astro deploy
+```
+
+During deployment:
+
+1. Create or select a Deployment.
+2. Choose a cloud region.
+3. Wait for Astro to build the Docker image.
+4. Astro validates the DAGs and runs integrity tests.
+5. The image is pushed to the Astronomer registry.
+6. The deployment is updated automatically.
+
+### 3. Access the Deployment
+
+After a successful deployment, Astro provides:
+
+* Deployment Dashboard URL
+* Airflow Dashboard URL
+
+Use the Airflow Dashboard URL to:
+
+* View DAGs
+* Trigger DAG runs
+* Monitor task execution
+* Check logs and task status
+
+### 4. Configure Connections
+
+Before running the DAG in Astronomer Cloud:
+
+1. Create an HTTP connection for the NASA API.
+2. Create a PostgreSQL connection for the target database.
+3. Store any required API keys or credentials securely using Airflow Connections or Environment Variables.
+
+### 5. Trigger the DAG
+
+Once deployment is complete:
+
+1. Open the Airflow Dashboard.
+2. Enable the DAG.
+3. Trigger a DAG run manually or wait for the scheduled execution.
+4. Verify that the ETL pipeline completes successfully.
+
+
 ## Project Structure
 
 ```text
